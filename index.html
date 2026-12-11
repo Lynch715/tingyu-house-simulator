@@ -37,6 +37,36 @@
     .pwa-banner .row{display:flex;gap:8px;margin-left:auto;flex:none}
     .pwa-banner button{min-height:38px;padding:6px 12px}
     @media(max-width:420px){.pwa-banner{flex-direction:column;align-items:stretch}.pwa-banner .row{margin-left:0}.pwa-banner .row button{flex:1}}
+    .topbar .mobile-save-action { display: none; }
+    @media (max-width: 780px) {
+      .topbar .mobile-save-action {
+        display: block;
+        flex: none;
+        min-width: 44px;
+        padding: 6px 9px;
+        color: #f6ead4;
+        background: #2c251f;
+        border-color: #7d6a54;
+        box-shadow: none;
+        font-size: 13px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 440px) {
+      .topbar { gap: 5px; }
+      .topbar .brand { flex: none; }
+      .topbar .brand-mark { width: 28px; height: 36px; }
+      .topbar .clock { display: block; min-width: 0; margin-left: 0; text-align: left; }
+      .topbar .clock b { font-size: 11px; white-space: normal; }
+      .topbar .timectl { flex: none; }
+      .topbar .timectl button { min-width: 44px; min-height: 44px; }
+      .topbar .timectl .step { padding-inline: 5px; }
+      .topbar .mobile-save-action { padding-inline: 5px; }
+    }
+    @media (max-width: 355px) {
+      .topbar .brand { display: none; }
+    }
   </style>
 <!-- DadadaGame player notice -->
 <script defer src="./dadadagame-notice.js"></script>
@@ -57,6 +87,7 @@
       <div class="resourcebar"><div class="resource"><img class="ico" src="assets/新图/图标_银子.webp" alt="" onerror="this.remove()"><div><small>银子</small><b id="resMoney">—</b></div></div><div class="resource"><img class="ico" src="assets/新图/图标_名声.webp" alt="" onerror="this.remove()"><div><small>名声</small><b id="resFame">—</b></div></div><div class="resource"><img class="ico" src="assets/新图/图标_格调.webp" alt="" onerror="this.remove()"><div><small>格调</small><b id="resTaste">—</b></div></div><div class="resource"><img class="ico" src="assets/新图/图标_门路.webp" alt="" onerror="this.remove()"><div><small>门路</small><b id="resNetwork">—</b></div></div></div>
       <div id="clock" class="clock"></div>
       <div class="timectl"><button class="auto" data-auto="0" onclick="setAuto(0)">手动</button><button class="auto" data-auto="1" onclick="setAuto(1)">自动</button><button class="auto" data-auto="2" onclick="setAuto(2)">快</button><button class="primary step" onclick="advance(1)">过一旬 ›</button></div>
+      <button class="mobile-save-action" type="button" aria-label="手动存档" onclick="manualSave()">存档</button>
     </header>
     <div class="layout">
       <aside class="side card"><button class="nav active" data-page="home" onclick="showPage('home')"><img class="ico nav" src="assets/新图/图标_楼里.webp" alt="" onerror="this.replaceWith('◉')">楼里</button><button class="nav" data-page="programs" onclick="showPage('programs')"><img class="ico nav" src="assets/新图/图标_排场子.webp" alt="" onerror="this.replaceWith('▱')">排场子</button><button class="nav" data-page="staff" onclick="showPage('staff')"><img class="ico nav" src="assets/新图/图标_人.webp" alt="" onerror="this.replaceWith('♟')">楼里的人</button><button class="nav" data-page="guests" onclick="showPage('guests')"><img class="ico nav" src="assets/新图/图标_客人.webp" alt="" onerror="this.replaceWith('✦')">客人</button><button class="nav" data-page="strategy" onclick="showPage('strategy')"><img class="ico nav" src="assets/新图/图标_添东西.webp" alt="" onerror="this.replaceWith('⌂')">添东西</button><button class="nav" data-page="codex" onclick="showPage('codex')"><img class="ico nav" src="assets/新图/图标_风月谱.webp" alt="" onerror="this.replaceWith('▤')">风月谱</button><hr><button class="nav" onclick="pwaManualOffer()">⇩ 装到桌面</button><button class="nav" onclick="manualSave()">存 记一下账</button><button class="nav" onclick="deleteSave()">× 烧掉账本</button><div class="mini">点右上角「过一旬」往前走，一个月三旬。月底扣月钱、饭钱和楼租。开了自动就不用一直点。</div></aside>
